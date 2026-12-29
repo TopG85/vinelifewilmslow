@@ -1158,7 +1158,7 @@
                         <div style="text-align: center; margin-top: 1rem; color: #C4D600;">
                             <p class="mb-2">
                                 <strong>Email:</strong>
-                                <a id="church-email" style="color: #C4D600;"></a>
+                                <span id="church-email" style="color: #C4D600;"></span>
                             </p>
                             <p class="mb-0">
                                 <strong>Phone or Text:</strong>
@@ -1167,10 +1167,8 @@
                         </div>
 
                         <script>
-                            const emailLink = document.getElementById('church-email');
-                            const address = ['info', 'vinelifewilmslow.com'].join('@');
-                            emailLink.textContent = address;
-                            emailLink.href = 'mailto:' + address;
+                            document.getElementById('church-email').textContent =
+                                ['info', 'vinelifewilmslow.com'].join('@');
                         </script>
                         <!-- Social Media Links -->
                         <div class="social-links mt-4 text-center">
