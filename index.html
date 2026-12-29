@@ -1155,33 +1155,39 @@
                             </div>
                         </form>
                         <!-- Contact Information -->
-                        <p class="mb-2" style="color: #C4D600;">
-                            <strong>Email:</strong>
-                            <button type="button" style="color: #C4D600; text-decoration: none;"
-                                onclick="this.textContent = ['info', 'vinelifewilmslow.com'].join('@')">
-                                Show email address
-                            </button>
-                        </p>
-                        <p class="mb-0" style="color: #C4D600;"><strong>Phone or
-                                Text:</strong> <a href="tel:07957713360" style="color: #C4D600;">07957 813
-                                360</a></p>
-                    </div>
-                    <!-- Social Media Links -->
-                    <div class="social-links mt-4 text-center">
-                        <a href="https://www.facebook.com/VinelifeChurchWilmslow" target="_blank"
-                            aria-label="Visit our Facebook page (opens in a new tab)" rel="noopener"
-                            class="text-4xl transform hover:scale-110 transition-transform duration-300 text-white drop-shadow-xl"
-                            style="color: #C4D600;">
-                            <i class="fa-brands fa-square-facebook"
-                                style="filter: drop-shadow(0 4px 8px rgb(0, 0, 0)); color: #C4D600;"></i></a>
+                        <div style="text-align: center; margin-top: 1rem; color: #C4D600;">
+                            <p class="mb-2">
+                                <strong>Email:</strong>
+                                <a id="church-email" style="color: #C4D600;"></a>
+                            </p>
+                            <p class="mb-0">
+                                <strong>Phone or Text:</strong>
+                                <a href="tel:07957813360" style="color: #C4D600;">07957 813 360</a>
+                            </p>
+                        </div>
+
+                        <script>
+                            const emailLink = document.getElementById('church-email');
+                            const address = ['info', 'vinelifewilmslow.com'].join('@');
+                            emailLink.textContent = address;
+                            emailLink.href = 'mailto:' + address;
+                        </script>
+                        <!-- Social Media Links -->
+                        <div class="social-links mt-4 text-center">
+                            <a href="https://www.facebook.com/VinelifeChurchWilmslow" target="_blank"
+                                aria-label="Visit our Facebook page (opens in a new tab)" rel="noopener"
+                                class="text-4xl transform hover:scale-110 transition-transform duration-300 text-white drop-shadow-xl"
+                                style="color: #C4D600;">
+                                <i class="fa-brands fa-square-facebook"
+                                    style="filter: drop-shadow(0 4px 8px rgb(0, 0, 0)); color: #C4D600;"></i></a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <!-- Copyright -->
-            <div class="text-center py-3"
-                style="background: #114734; color: #C4D600; position: relative; z-index: 2; margin-top: 2rem;">
-                <p class="mb-0">&copy; Vinelife Church Wilmslow</p>
-            </div>
+                <!-- Copyright -->
+                <div class="text-center py-3"
+                    style="background: #114734; color: #C4D600; position: relative; z-index: 2; margin-top: 2rem;">
+                    <p class="mb-0">&copy; Vinelife Church Wilmslow</p>
+                </div>
             </div> <!-- Add this closing div here -->
         </footer>
         <!-- Custom JS -->
