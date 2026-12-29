@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" style="height: 100%; background: #F3F3F3;">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Vinelife Wilmslow - A community church in Wilmslow, UK">
+    <meta name="format-detection" content="telephone=no">
+
+    <title>Vinelife Wilmslow</title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/webp" sizes="192x192" href="assets/images/vinelifewilmslowlogo.webp">
+    <link rel="icon" type="image/webp" sizes="512x512" href="assets/images/vinelifewilmslowlogo.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/vinelifewilmslowlogo.webp">
+    <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/vinelifewilmslowlogo.webp">
+    <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/vinelifewilmslowlogo.webp">
+    <link rel="icon" type="image/x-icon" href="assets/images/vinelifewilmslowlogo.webp">
+
+    <!-- Tailwind generated CSS (compiled output) -->
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WM69C53YSW"></script>
+    <script>
+
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-WM69C53YSW');
+    </script>
+
+    <!-- Section and Navigation Tracking -->
+    <script>
+        // Section ID to readable name mapping
+        const sectionMap = {
+            'hero': 'Home',
+            'about': 'Mission',
+            'founders': 'Founders',
+            'thought': 'Thought for the Day',
+            'events': 'Worship',
+            'special-events-center-wrapper': 'Special Events',
+            'groups': 'Groups',
+            'youtube': 'YouTube',
+            'media-library': 'Media Library',
+            'local-resources': 'Resources',
+            'find-us': 'Find Us',
+            'contact': 'Contact'
+        };
+
+        const sectionIds = Object.keys(sectionMap);
+
+        // Intersection Observer for section view tracking
+        window.addEventListener('DOMContentLoaded', function () {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            gtag('event', 'section_view', {
+                                section_id: entry.target.id,
+                                section_name: entry.target.getAttribute('data-section-name') || sectionMap[entry.target.id] || entry.target.id
+                            });
+                            observer.unobserve(entry.target); // Only track first view per session
+                        }
+                    });
+                }, { threshold: 0.5 }); // 50% visible
+
+                sectionIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) observer.observe(el);
+                });
+            }
+
+            // Click-based navigation tracking
+            const navLinks = document.querySelectorAll('#navbarNav a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const section = href.slice(1);
+                        const sectionEl = document.getElementById(section);
+                        gtag('event', 'nav_click', {
+                            section_id: section,
+                            section_name: (sectionEl && sectionEl.getAttribute('data-section-name')) || sectionMap[section] || section,
+                            nav_target: section,
+                            nav_text: link.textContent.trim()
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</head>
+
+<body class="flex flex-col min-h-screen bg-beige-section text-main-text"
+    style="height: 100%; overflow-x: hidden; background: #F3F3F3;">
+    <nav id="navbar" class="navbar fixed top-0 left-0 w-full z-50 shadow-lg"
+        style="background: #FFFFFF; border-bottom: 1px solid rgba(36, 49, 40, 0.1);">
+        <div class="container flex items-center justify-between"
+            style="max-width: none; width: 100vw; margin: 0; padding-left: 48px; padding-right: 48px; min-height: 90px; padding-bottom: 8px; padding-top: 24px; align-items: center;">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/images/vinelifewilmslowlogo.webp" alt="Vinelife Wilmslow Home" class="logo" width="80"
+                    height="80">
+            </a>
+            <!-- Burger icon for mobile/tablet -->
+            <button id="navbar-toggle" class="block lg:hidden p-3 ml-2 text-main-text focus:outline-none"
+                aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbarNav"
+                style="z-index: 60; position: relative;">
+                <span class="sr-only">Open main menu</span>
+                <svg class="h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <div id="navbarNav"
+                class="hidden lg:flex lg:items-center lg:justify-end lg:w-auto w-full bg-Deep-Green absolute left-0 top-[90px] shadow-lg lg:shadow-none lg:static lg:bg-grape-blush z-50 px-6 pb-4 lg:px-0 lg:py-0 transition-all duration-300"
+                style="max-height: calc(100vh - 90px); overflow-y: auto; background: #FFFFFF !important;">
+                <ul
+                    class="flex flex-col lg:flex-row items-start lg:items-center space-y-2 lg:space-y-0 lg:space-x-4 justify-start lg:justify-end w-full lg:w-auto">
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            aria-current="page" href="#hero">Home</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#about">Mission</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#founders">Founders</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#thought">Thought</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#events">Worship</a>
+                    </li>
+                    <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                        href="#special-events-center-wrapper">Special Events</a>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#groups">Groups</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#youtube">YouTube</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#local-resources">Resources</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#find-us">Find</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div> <!-- Add this closing div before </nav> -->
+    </nav>
+
+    <!-- Mission Section -->
+    <section id="about" class="py-8 mt-8 flex flex-col items-center justify-center text-center w-full"
+        data-section-name="Mission" style="background: #FFFFFF; color: #333333;"
+        class="py-8 mt-8 flex flex-col items-center justify-center text-center w-full">
+        <div id="about-content" class="py-5 flex flex-col items-center justify-center text-center w-full">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-center w-full" style="color: #333333 !important;">
+                Our Mission</h2>
+            <p class="text-base md:text-lg text-justify leading-relaxed mb-6 muted-note max-w-prose mx-auto">
+                Vinelife Church Wilmslow is a welcoming evangelical and charismatic church rooted in practical faith
+                and community care. We focus on accessible teaching, heartfelt worship, and helping people grow in
+                their relationship with God in everyday life. We believe in the presence of God and His power to
+                bring healing, freedom, and lasting change as we encounter Him together.
+            </p>
+            <div class="text-center w-full">
+                <button id="about-readmore-btn"
+                    class="inline-block bg-primary-green font-semibold py-2 px-6 rounded-lg hero-hover-fern transition-all duration-300 border-2 border-primary-green shadow-lg text-base"
+                    style="background: #1F4D2E !important; color: #C4D600 !important; border-color: #1F4D2E !important;">
+                    Read More
+                </button>
+            </div>
+            <div id="about-full-text" style="display:none; margin-top:2rem;" class="mx-auto max-w-prose">
+                <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-center w-full"
+                    style="color: #333333 !important;">History</h2>
+                <p class="text-base md:text-lg text-justify leading-relaxed mb-6 muted-note max-w-prose mx-auto">
+                    Vinelife Church Wilmslow was founded in 2000 as the SHED (Salvation, Healing, Equipping &
+                    Discipleship) Christian Fellowship coming under the church planting scheme of what was then
+                    Manchester Vineyard, led by Martyn and Linda Smith. Our founders, Robert & Cheryl Larkman,
+                    completed several Leadership and Church Planting training programmes with them and have also
+                    undergone training with Bethel Leaders Network.
+                </p>
+                <p class="text-base md:text-lg text-justify leading-relaxed mb-6 muted-note">
+                    Our church is rooted in practical faith and community care. We focus on accessible teaching,
+                    heartfelt worship and real-life discipleship. We run regular courses, small groups and community
+                    projects that support people at every stage of life.
+                </p>
+                <p class="text-base md:text-lg text-justify leading-relaxed mb-6 muted-note">
+                    We have always been an evangelical and charismatic church with orthodox Christian beliefs and
+                    were established to provide a more culturally accessible expression of church for unchurched
+                    people. This vision was informed by our experience of outreach, particularly through the Alpha
+                    Course, where we found people who embraced the Christian faith but found it difficult to
+                    integrate into more traditional expressions of church. We also prioritise the presence of the
+                    Holy Spirit and seek to operate in the gifts and power he brings.
+                </p>
+                <p class="text-base md:text-lg text-justify leading-relaxed mb-6">
+                    We are members of Churches Together in Handforth through which we participate in community and
+                    outreach events such as an outdoor Christmas Eve carol service which attracts more than a
+                    thousand people each year and a community act of remembrance on Remembrance Sunday which is also
+                    very well attended.
+                </p>
+                <p class="text-base md:text-lg text-justify leading-relaxed mb-6">
+                    We are founder members of Hope Central, a local charity that provides two food banks, a
+                    community pantry, a Debt Centre in partnership with Christians Against Poverty, a CAP Job Club,
+                    plus other courses including Alpha and a number of ‘Hope Centres’ where we provide friendship
+                    and support to our local communities, a free lunch and a Christian Thought for the Day. Robert
+                    Larkman, our Senior Leader, wrote the constitution for “Hope Central” ensuring that the
+                    propagation of the Gospel was included as a stated aim of the charity alongside its aims of
+                    preventing and relieving poverty. He also served as its founding Director helping to establish a
+                    sustainable foundation for the charity.
+                </p>
+            </div>
+        </div>
+    </section>
