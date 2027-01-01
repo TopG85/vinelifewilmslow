@@ -317,7 +317,6 @@ main > section + section {
 *,
 :after,
 :before {
-  box-sizing: border-box;
 }
 :after,
 :before {
@@ -1422,11 +1421,6 @@ footer {
   text-align: left;
 }
 
-#find-us .location-info.rounded-lg {
-  background-color: #ffffff;
-  border: 1px solid rgba(36, 49, 40, 0.22);
-  box-shadow: 0 16px 34px rgba(36, 49, 40, 0.12);
-}
 /* Adjusting text alignment inside resource-box */
 .resource-box h3 {
   text-align: center; /* Center-aligning the heading */
