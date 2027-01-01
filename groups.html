@@ -38,7 +38,13 @@
                 justify-content: center;
             }
         }
+
+        #groups-grid .pixel-card {
+            justify-self: center;
+        }
     </style>
+    <link rel="stylesheet" href="assets/groups-cards.css">
+    <script src="assets/groups-cards.js" defer></script>
 </head>
 
 <body class="flex flex-col min-h-screen bg-beige-section text-main-text"
@@ -82,17 +88,19 @@
                     </li>
                     <li>
                         <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
-                            href="#events">Worship</a>
-                    </li>
-                    <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
-                        href="index.html#special-events-center-wrapper">Special Events</a>
-                    <li>
-                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
-                            href="groups.html">Groups</a>
+                            href="index.html#events">Worship</a>
                     </li>
                     <li>
                         <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
-                            href="#youtube">YouTube</a>
+                            href="index.html#special-events-center-wrapper">Special Events</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="#groups.html">Groups</a>
+                    </li>
+                    <li>
+                        <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
+                            href="index.html#youtube">YouTube</a>
                     </li>
                     <li>
                         <a class="block w-full px-3 py-3 text-grape-blush rounded transition-colors duration-300"
@@ -121,57 +129,11 @@
                     We have groups for men & women
                 </p>
             </div>
-            <div id="groups-grid" class="grid w-full px-4">
-                <!-- Men's Group -->
-                <div>
-                    <div class="groups-box p-6 rounded shadow-lg flex flex-col h-full">
-                        <h3 class="text-2xl font-bold mb-2" style="color: #333333 !important;">
-                            <i class="fa-solid fa-person mr-2" style="color: #C4D600;"></i>
-                            Men's Group
-                        </h3>
-                        <p style="color: #333333;">
-                            Mens life group are men only gatherings to pray, explore the Bible and share our
-                            lives together as Christians.
-                        </p>
-                        <dl style="color: #333333; margin-bottom: 1rem;">
-                            <dt><strong>Meetings:</strong></dt>
-                            <dd>First and third Mondays of each month evening</dd>
-                        </dl>
-                        <dl class="mt-auto" style="color: #333333;">
-                            <dt>For more info ring Robert on</dt>
-                            <dd><a href="tel:07957813360"
-                                    style="color: var(--vl-primary) !important; font-weight: 700 !important;">07957
-                                    813 360</a></dd>
-                        </dl>
-                    </div>
-                </div>
-                <!-- Women's Group -->
-                <div>
-                    <div class="groups-box p-6 rounded shadow-lg flex flex-col h-full">
-                        <h3 class="text-2xl font-bold mb-2" style="color: #333333 !important;">
-                            <i class="fa-solid fa-person-dress mr-2" style="color: #C4D600;"></i>Women's Group
-                        </h3>
-                        <p style="color: #333333;">
-                            Ladies life groups are women only gatherings to pray, explore the Bible and share
-                            our lives together as Christians.
-                        </p>
-                        <dl style="color: #333333; margin-bottom: 1rem;">
-                            <dt><strong>Meetings:</strong></dt>
-                            <dd>First and third Mondays of each month (morning and evening)</dd>
-                        </dl>
-                        <dl class="mt-auto" style="color: #333333;">
-                            <dt>For more info ring Cheryl on</dt>
-                            <dd><a href="tel:07942 876042"
-                                    style="color: var(--vl-primary) !important; font-weight: 700 !important;">07942
-                                    876 042</a></dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
+            <div id="groups-grid" class="grid w-full px-4"></div>
             <div id="groups-more-info" class="text-center mt-12" style="margin-top: 5rem !important;">
-                <a href="#contact"
-                    class="inline-block text-main-text font-semibold py-2 px-6 rounded border transition-all duration-300 active:scale-95"
-                    style="background: #1F4D2E !important; color: #C4D600 !important; border-color: #1F4D2E !important;">
+                <a href="index.html#contact"
+                    class="inline-block font-semibold py-2 px-6 rounded border transition-all duration-300 active:scale-95"
+                    style="background: #1F4D2E !important; color: #C4D600 !important; border-color: #1F4D2E !important; border-radius: 8px !important;">
                     For More Information</a>
             </div>
         </div>

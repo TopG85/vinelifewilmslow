@@ -6,11 +6,17 @@
   "scripts": {
     "build:css": "tailwindcss -i ./assets/css/input.css -o ./dist/css/style.css",
     "watch:css": "tailwindcss -i ./assets/css/input.css -o ./dist/css/style.css --watch",
-    "dev": "tailwindcss -i ./assets/css/input.css -o ./dist/css/style.css --watch"
+    "dev": "tailwindcss -i ./assets/css/input.css -o ./dist/css/style.css --watch",
+    "cards": "esbuild src/groups-cards.jsx --bundle --minify --jsx=automatic --outfile=assets/groups-cards.js --watch"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.1",
+    "autoprefixer": "^10.4.16",
+    "esbuild": "^0.28.2",
     "postcss": "^8.4.32",
-    "autoprefixer": "^10.4.16"
+    "tailwindcss": "^3.4.1"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
