@@ -1,14 +1,14 @@
 /* Make contact form textarea text bold for better readability */
 #contact-form textarea {
   font-weight: 700;
-  color: #114734;
+  color: #333333;
 }
 /* Make contact form input text bold for better readability */
 #contact-form input[type="text"],
 #contact-form input[type="tel"],
 #contact-form input[type="email"] {
   font-weight: 700;
-  color: #114734;
+  color: #333333;
 }
 /* Add dark green text shadow to phone numbers in groups-boxes for contrast */
 /* Set phone numbers in groups-boxes to dark green for contrast */
